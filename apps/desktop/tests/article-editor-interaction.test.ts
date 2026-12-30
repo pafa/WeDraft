@@ -8,7 +8,9 @@ import { parseArticle } from "@wedraft/article-parser";
 
 import { ArticleEditor } from "../src/components/ArticleEditor.js";
 import { WechatPreview } from "../src/components/WechatPreview.js";
+import { MARKDOWN_RULES_PROMPT } from "../src/markdown-rules.js";
 import { buildArticle } from "../src/services/article.js";
+import { copyPlainText } from "../src/services/clipboard.js";
 import { defaultSettings, useEditorStore } from "../src/stores/editor-store.js";
 
 vi.mock("../src/services/clipboard.js", () => ({
@@ -81,6 +83,17 @@ afterEach(async () => {
 });
 
 describe("article editor interactions", () => {
+  it("复制 Markdown 规则时只把共享指令交给剪贴板，不会复制或改动原稿", async () => {
+    await renderEditor();
+    const button = Array.from(document.querySelectorAll("button")).find(
+      (candidate) => candidate.textContent === "复制Markdown规则",
+    );
+    await act(async () => button?.click());
+    expect(copyPlainText).toHaveBeenCalledTimes(1);
+    expect(copyPlainText).toHaveBeenCalledWith(MARKDOWN_RULES_PROMPT);
+    expect(useEditorStore.getState().markdown).toBe("标题\n\n正文");
+  });
+
   it("keyboard activation of the minimap moves the editor selection", async () => {
     await renderEditor();
     const marker = document.querySelector<HTMLButtonElement>('[aria-label="定位到第 3 行：正文"]');

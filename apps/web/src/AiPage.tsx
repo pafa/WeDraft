@@ -41,8 +41,12 @@ export function AiPage() {
     {path === "manual" ? <section className="ai-path-panel" id="ai-manual-path" aria-labelledby="ai-manual-title">
       <div className="ai-path-heading"><div><p className="section-kicker">方式一 · 无需安装</p><h2 id="ai-manual-title">让 AI 整理，自己把关效果。</h2></div><span className="support-badge">适合你常用的 AI 对话</span></div>
       <p className="ai-path-intro">Word、网页文字或其他格式的原稿，先交给 AI 转成 WeDraft 支持的 Markdown，再回到网页微调。</p>
-      <ol className="ai-workflow-steps"><li><span>01</span><div><h3>复制格式指令，连同原文发给 AI</h3><p>下面的指令与编辑器内的“复制 Markdown 规则”相同：只加排版标记，不改写、不删减、不补内容。</p></div></li><li><span>02</span><div><h3>把 AI 返回的 Markdown 粘回网页</h3><p>复制完整代码块里的原稿，在编辑器选择模板、检查图片来源，再按预览调整。</p></div></li><li><span>03</span><div><h3>点击“复制排版”，粘贴到微信</h3><p>复制的是带样式的正文。标题单独填写，粘贴后检查图片和手机效果。</p></div></li></ol>
-      <div className="ai-rules-card"><div><FileText size={20} /><div><h3>WeDraft Markdown 格式指令</h3><p>保留原文 · 保留来源 · 输出完整 Markdown</p></div></div><CopyAction action="rules_copy" text={MARKDOWN_RULES_PROMPT} label="复制 Markdown 格式指令" /><details className="ai-rules-details"><summary>查看完整指令</summary><pre>{MARKDOWN_RULES_PROMPT}</pre></details></div>
+      <ol className="ai-workflow-steps">
+        <li><span>01</span><div><h3>把格式指令和原稿发给 AI</h3><p>选用能生成文件的 AI。下方指令与 Mac 编辑器的“复制Markdown规则”相同。</p></div></li>
+        <li><span>02</span><div><h3>下载 .md 文件，点击“导入”</h3><p>选中下载的文件，核对首尾、章节编号和文末的“参考链接”，再按预览调整。</p></div></li>
+        <li><span>03</span><div><h3>点击“复制排版”，粘贴到微信</h3><p>复制的是带样式的正文。标题单独填写，粘贴后检查图片和手机效果。</p></div></li>
+      </ol>
+      <div className="ai-rules-card"><div><FileText size={20} /><div><h3>WeDraft Markdown 格式指令</h3><p>保留原文 · 链接集中在文末 · 交付一个完整的 .md 文件</p></div></div><CopyAction action="rules_copy" text={MARKDOWN_RULES_PROMPT} label="复制 Markdown 格式指令" /><details className="ai-rules-details"><summary>查看完整指令</summary><pre>{MARKDOWN_RULES_PROMPT}</pre></details></div>
       <div className="ai-next-step"><span>拿到 Markdown 之后，就可以开始排版。</span><a className="button primary" href="#/">打开网页编辑器 <ArrowRight size={16} /></a></div>
     </section> : <section className="ai-path-panel" id="ai-automatic-path" aria-labelledby="ai-automatic-title">
       <div className="ai-path-heading"><div><p className="section-kicker">方式二 · 安装一次，以后一句话</p><h2 id="ai-automatic-title">文章已经写好，直接让 AI 排版。</h2></div><span className="support-badge">本机 Agent · Codex 一键接入</span></div>
@@ -56,6 +60,6 @@ export function AiPage() {
       <details className="ai-agent-note"><summary>让 Agent 继续完成复制、粘贴，可以吗？</summary><p>如果 AI 客户端还具备浏览器和剪贴板能力，它可以在获得你的授权后继续操作预览页和微信后台。WeDraft 的 MCP 本身只负责排版、检查与文件导出；复制、粘贴取决于宿主能力，不会自动发布文章。</p></details>
     </section>}
 
-    <section className="ai-faq"><h2>还有几个小问题</h2><details><summary>手工整理也需要装 Skill 或 MCP 吗？</summary><p>不需要。复制格式指令给你常用的 AI，拿到 Markdown 后回网页即可。只有希望 AI 直接调用排版工具时，才需要接入 Skill / MCP。</p></details><details><summary>Skill 和 MCP 分别做什么？</summary><p>Skill 告诉 AI 怎样保留原文、检查问题和交付结果；MCP 提供查询模板、检查、渲染和导出的工具。一条安装命令会同时准备两者，Skill 也可以调用 CLI 完成任务。</p></details><details><summary>所有 AI 都能自动接入吗？</summary><p>当前一键配置面向 macOS / Linux 上的 Codex。其他支持本地 stdio MCP 的客户端可使用安装目录里的连接配置；纯网页聊天和只接受远程 MCP 地址的客户端不能直接连接此版本，但可以使用手工整理方式。</p></details><details><summary>排版结果会上传或自动发布吗？</summary><p>WeDraft 在本机处理，生成的文件保存在本机，不会自动改写或发布。你所用 AI 如何处理原稿与对话，取决于该客户端的设置。微信中粘贴后的图片、字号和最终发布仍需检查。</p></details><details><summary>安装在哪里，怎样管理？</summary><p>工具默认放在 ~/.local/share/wedraft，Skill 放在 ~/.agents/skills/format-with-wedraft，Codex 连接写入 ~/.codex/config.toml。已有同名配置或本地修改会被保留并提示处理；默认导出位置是 ~/Documents/WeDraft Exports/。</p></details></section>
+    <section className="ai-faq"><h2>还有几个小问题</h2><details><summary>手工整理也需要装 Skill 或 MCP 吗？</summary><p>不需要。把格式指令和原稿交给能生成文件的 AI，下载 .md 文件后直接导入网页即可。只有希望 AI 直接调用排版工具时，才需要接入 Skill / MCP。</p></details><details><summary>Skill 和 MCP 分别做什么？</summary><p>Skill 告诉 AI 怎样保留原文、检查问题和交付结果；MCP 提供查询模板、检查、渲染和导出的工具。一条安装命令会同时准备两者，Skill 也可以调用 CLI 完成任务。</p></details><details><summary>所有 AI 都能自动接入吗？</summary><p>当前一键配置面向 macOS / Linux 上的 Codex。其他支持本地 stdio MCP 的客户端可使用安装目录里的连接配置；纯网页聊天和只接受远程 MCP 地址的客户端不能直接连接此版本，能生成文件的客户端可以使用手工整理方式。</p></details><details><summary>排版结果会上传或自动发布吗？</summary><p>WeDraft 在本机处理，生成的文件保存在本机，不会自动改写或发布。你所用 AI 如何处理原稿与对话，取决于该客户端的设置。微信中粘贴后的图片、字号和最终发布仍需检查。</p></details><details><summary>安装在哪里，怎样管理？</summary><p>工具默认放在 ~/.local/share/wedraft，Skill 放在 ~/.agents/skills/format-with-wedraft，Codex 连接写入 ~/.codex/config.toml。已有同名配置或本地修改会被保留并提示处理；默认导出位置是 ~/Documents/WeDraft Exports/。</p></details></section>
   </main>;
 }

@@ -13,10 +13,10 @@ import { buildArticle } from "../src/services/article.js";
 let root: Root | null = null;
 const originalMarkdown = "标题\n\n第一段正文。\n\n第二段正文。";
 
-async function renderPreview() {
+async function renderPreview(initialMarkdown = originalMarkdown) {
   const changed = vi.fn();
   function Harness() {
-    const [markdown, setMarkdown] = useState(originalMarkdown);
+    const [markdown, setMarkdown] = useState(initialMarkdown);
     const output = useMemo(() => buildArticle({ markdown, author: "", digest: "", sourceUrl: "", templateId: "next-edition" }), [markdown]);
     return createElement(WechatPreview, {
       document: output.document, html: output.html, markdown, sourceMap: output.sourceMap,
@@ -51,6 +51,27 @@ afterEach(async () => {
 });
 
 describe("preview focus and input method interactions", () => {
+  it("编辑参考链接名称时保留中文标题、原网址和其他条目的 Markdown", async () => {
+    const source = originalMarkdown +
+      "\n\n## 参考链接\n\n1. [年报](https://example.com/report?a=1&b=2)\n2. `mailto:contact@example.org`";
+    const { changed, article } = await renderPreview(source);
+    const item = article.querySelector<HTMLElement>('[data-wedraft-edit-kind="reference-item"]')!;
+    item.tabIndex = 0;
+    await act(async () => item.focus());
+    item.querySelector("a")!.textContent = "年度报告";
+    await act(async () => item.blur());
+    expect(changed).toHaveBeenCalledWith(source.replace("[年报]", "[年度报告]"));
+
+    const email = article.querySelectorAll<HTMLElement>('[data-wedraft-edit-kind="reference-item"]')[1]!;
+    email.tabIndex = 0;
+    await act(async () => email.focus());
+    email.lastChild!.textContent = "mailto:new_contact@example.org";
+    await act(async () => email.blur());
+    expect(changed).toHaveBeenLastCalledWith(
+      source.replace("[年报]", "[年度报告]").replace("contact@", "new_contact@"),
+    );
+  });
+
   it("switches to another unchanged paragraph with one click and preserves scroll", async () => {
     const { changed, article, second } = await renderPreview();
     article.scrollTop = 240;

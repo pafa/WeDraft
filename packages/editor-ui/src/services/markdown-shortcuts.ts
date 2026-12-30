@@ -398,12 +398,14 @@ function insertTable(
   );
 }
 
+const referenceHeading = /^## (?:参考链接|参考来源)\s*$/m;
+
 function insertReferences(
   markdown: string,
   start: number,
   end: number,
 ): MarkdownShortcutResult {
-  const existing = markdown.match(/^## 参考来源\s*$/m);
+  const existing = markdown.match(referenceHeading);
   if (existing?.index !== undefined) {
     return {
       markdown,
@@ -580,7 +582,7 @@ export function isMarkdownShortcutActive(
       );
     }
     case "references": {
-      const existing = markdown.match(/^## 参考来源\s*$/m);
+      const existing = markdown.match(referenceHeading);
       return (
         existing?.index !== undefined &&
         start >= existing.index
