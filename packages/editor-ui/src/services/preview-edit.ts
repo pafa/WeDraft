@@ -102,6 +102,7 @@ export function markdownForPreviewEdit(
   block: ArticleBlock,
   target: HTMLElement,
   blockRoot: HTMLElement,
+  referenceLines?: readonly string[],
 ): string | null {
   const kind = target.dataset.wedraftEditKind;
   const value = serializeEditableInline(target);
@@ -144,6 +145,27 @@ export function markdownForPreviewEdit(
     ].join("\n");
   }
   if (block.type === "references" && kind === "reference-item") {
+    // A rendered item can lose source syntax such as backticks around an email.
+    // For one-line references, only rewrite the row that was edited.
+    const position = Number(target.dataset.wedraftEditPosition);
+    if (referenceLines && block.items[position]) {
+      const first = referenceLines.length - block.items.length;
+      const numbered = referenceLines.slice(first).every(
+        (line, i) => line.startsWith(`${i + 1}. `),
+      );
+      if (first > 0 && numbered) {
+        const index = first + position;
+        let text = value;
+        if (/^\d+\. `[^`]+`$/.test(referenceLines[index]!)) {
+          const content = target.cloneNode(true) as HTMLElement;
+          content.querySelector('[data-wedraft-decoration="true"]')?.remove();
+          text = `\`${content.textContent?.trim()}\``;
+        }
+        const updated = [...referenceLines];
+        updated[index] = `${position + 1}. ${text}`;
+        return updated.join("\n");
+      }
+    }
     const items = Array.from(
       blockRoot.querySelectorAll<HTMLElement>(
         '[data-wedraft-edit-kind="reference-item"]',

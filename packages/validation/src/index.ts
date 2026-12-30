@@ -179,7 +179,7 @@ export function validateArticle(input: {
     issues.push({
       code: "REFERENCES_NOT_LAST",
       level: "warning",
-      message: "“参考来源”必须是文章最后一个区块，请将后面的内容移到它之前。",
+      message: "参考列表必须放在文末，请将后面的内容移到它之前。",
       blockIndex: referencesIndex,
     });
   }

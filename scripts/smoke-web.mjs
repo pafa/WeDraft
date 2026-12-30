@@ -195,6 +195,15 @@ try {
   assert.equal(new URL(page.url()).hash, "#/ai");
   assert.equal(await editor.count(), 0);
   assert(await page.locator("#ai-manual-path").isVisible());
+  await page.getByRole("button", { name: "不参与统计", exact: true }).click();
+  await page.screenshot({ path: join(evidence, "ai-manual-desktop.png"), fullPage: true });
+  await page.getByRole("button", { name: "复制 Markdown 格式指令", exact: true }).click();
+  await page.locator("#ai-manual-path").getByText("已复制", { exact: true }).waitFor();
+  const rules = await page.evaluate(() => navigator.clipboard.readText());
+  assert(rules.includes(".md") && rules.includes("## 参考链接"));
+  await page.getByText("查看完整指令", { exact: true }).click();
+  assert.equal(await page.locator(".ai-rules-details pre").innerText(), rules);
+  check("Manual AI workflow copies the complete displayed Markdown file instructions");
   await page.getByRole("button", { name: "自动排版", exact: true }).click();
   await page.locator("#ai-automatic-path").waitFor();
   await page.getByRole("button", { name: "复制接入指令", exact: true }).click();
@@ -207,6 +216,20 @@ try {
   await page.getByRole("link", { name: "返回编辑", exact: true }).click();
   await waitFor(async () => await editor.inputValue() === initialSample);
   check("AI integration has separate manual and automatic paths with a one-step setup prompt; returning opens the home sample");
+
+  const example = rules.match(/【文件结构示例[^】]*】\n(.*?)\n\n【/s)?.[1];
+  assert(example);
+  await importer.setInputFiles({ name: "示例.md", mimeType: "text/markdown", buffer: Buffer.from(example) });
+  await waitFor(async () => await editor.inputValue() === example);
+  assert.equal(await page.locator(".wechat-article h2").count(), 2);
+  assert.equal(await page.locator(".wechat-article").getByText("参考链接", { exact: true }).count(), 1);
+  assert.equal(await page.locator('[data-wedraft-edit-kind="reference-item"] a').count(), 2);
+  await page.screenshot({ path: join(evidence, "markdown-import.png") });
+  await page.getByRole("button", { name: "复制排版", exact: true }).click();
+  await waitFor(async () => (await page.locator(".web-status").innerText()).includes("排版已复制"));
+  const referenceText = await page.evaluate(() => navigator.clipboard.readText());
+  assert(referenceText.trimEnd().endsWith("参考链接\n1. 线路图\n2. 时刻表"));
+  check("Importing the .md example keeps references separate from chapters and copies the Chinese title");
 
   await importer.setInputFiles(bundle);
   await waitFor(async () => (await editor.inputValue()) === original.replaceAll("\r\n", "\n"));

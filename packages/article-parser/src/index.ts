@@ -337,18 +337,18 @@ function combineReferenceBlocks(entries: BlockEntry[]): BlockEntry[] {
     const nextEntry = entries[index + 1];
     const block = entry.block;
     const next = nextEntry?.block;
+    const title = block.type === "heading" ? inlineText(block.children).trim() : "";
     if (
-      block?.type === "heading" &&
+      block.type === "heading" &&
       next?.type === "list" &&
-      /^(?:参考来源|参考资料|资料来源|references)$/i.test(
-        block.children.map((child) => child.text).join("").trim(),
-      ) &&
+      ((block.level === 2 && title === "参考链接") ||
+        /^(?:参考来源|参考资料|资料来源|references)$/i.test(title)) &&
       nextEntry
     ) {
       combined.push({
         block: {
           type: "references",
-          title: block.children.map((child) => child.text).join("").trim(),
+          title,
           items: next.items,
         },
         startLine: entry.startLine,

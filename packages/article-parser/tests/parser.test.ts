@@ -367,6 +367,18 @@ describe("parseArticle", () => {
     });
   });
 
+  it("保留名为参考链接的普通小节，仅合并文末的二级 Markdown 标题与列表", () => {
+    const result = parseArticle(
+      "标题\n\n### 参考链接\n\n- 目录\n\n正文\n\n## 参考链接\n\n1. 资料",
+    );
+    expect(result.blocks).toMatchObject([
+      { type: "heading", level: 3 },
+      { type: "list", ordered: false },
+      { type: "paragraph" },
+      { type: "references", title: "参考链接" },
+    ]);
+  });
+
   it("29 保留标题、正文、列表和参考来源对应的 Markdown 行号", () => {
     const result = parseArticleWithSourceMap(
       "标题\n\n第一段\n\n- 甲\n- 乙\n\n## 参考来源\n\n1. 来源甲",

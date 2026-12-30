@@ -288,7 +288,9 @@ export function renderWechatHtml(
                 `<p style="${styleString(template.referenceItem)}"><span style="${referenceNumber}">${numberLabel(index)}</span>${renderInline(item, template)}</p>`,
             )
             .join("");
-          const titlePrefix = template.referenceTitlePrefix ?? "REFERENCES · ";
+          const titlePrefix = block.title === "参考链接"
+            ? ""
+            : template.referenceTitlePrefix ?? "REFERENCES · ";
           return `<section>${renderDivider(template)}<section style="${styleString(template.references)}"><p style="${styleString(template.referenceTitle)}">${escapeHtml(titlePrefix)}${escapeHtml(block.title)}</p>${items}</section></section>`;
         }
         }

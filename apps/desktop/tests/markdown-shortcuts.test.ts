@@ -148,6 +148,15 @@ describe("Markdown shortcut transformations", () => {
     );
   });
 
+  it("导入提示词生成的参考链接后，快捷按钮定位已有列表并保留原文", () => {
+    const text = "标题\n\n正文\n\n## 参考链接\n\n1. [年报](https://example.com/report)";
+    const result = applyMarkdownShortcut(text, 0, 0, "references");
+    expect(result.markdown).toBe(text);
+    expect(result.selectionStart).toBe(text.indexOf("## 参考链接"));
+    expect(isMarkdownShortcutActive(text, text.length, text.length, "references")).toBe(true);
+    expect(isMarkdownShortcutActive(text, 0, 0, "references")).toBe(false);
+  });
+
   it("返回光标位置对应的按钮激活状态", () => {
     expect(
       isMarkdownShortcutActive("## 1. 标题", 5, 5, "heading1"),

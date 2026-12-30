@@ -363,10 +363,8 @@ export function WechatPreview({
           makeEditable(cell, "table-cell", blockIndex, String(index)),
         );
       } else if (block.type === "references") {
-        const referenceSection = root.querySelector<HTMLElement>(
-          ":scope > section",
-        );
-        Array.from(referenceSection?.querySelectorAll<HTMLElement>("p") ?? [])
+        // The first section is the divider. The reference card starts with its title.
+        Array.from(root.querySelectorAll<HTMLElement>(":scope > section > p"))
           .slice(1)
           .forEach((item, index) => {
             const number = item.querySelector<HTMLElement>(":scope > span");
@@ -638,6 +636,7 @@ export function WechatPreview({
       return;
     }
     const blockIndex = Number(target.dataset.wedraftEditBlockIndex);
+    const currentRange = sourceMap.find((item) => item.blockIndex === blockIndex);
     let replacement: string | null = null;
     if (blockIndex === -1) {
       replacement = serializeEditableInline(target);
@@ -646,7 +645,12 @@ export function WechatPreview({
       const root = target.closest<HTMLElement>(
         `[data-wedraft-block-index="${blockIndex}"]`,
       );
-      if (block && root) replacement = markdownForPreviewEdit(block, target, root);
+      if (block && root) {
+        const referenceLines = block.type === "references" && currentRange
+          ? markdown.split(/\r?\n/).slice(currentRange.startLine - 1, currentRange.endLine)
+          : undefined;
+        replacement = markdownForPreviewEdit(block, target, root, referenceLines);
+      }
     }
     if (replacement === null) {
       pendingEditTargetRef.current = null;
@@ -665,9 +669,6 @@ export function WechatPreview({
       setEditStatus("idle");
       return;
     }
-    const currentRange = sourceMap.find(
-      (item) => item.blockIndex === blockIndex,
-    );
     const pendingTarget = pendingEditTargetRef.current;
     if (
       currentRange &&
