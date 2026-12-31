@@ -201,6 +201,7 @@ try {
   await page.locator("#ai-manual-path").getByText("已复制", { exact: true }).waitFor();
   const rules = await page.evaluate(() => navigator.clipboard.readText());
   assert(rules.includes(".md") && rules.includes("## 参考链接"));
+  assert(rules.includes("只排版，不改稿") && !rules.includes("文件结构示例"));
   await page.getByText("查看完整指令", { exact: true }).click();
   assert.equal(await page.locator(".ai-rules-details pre").innerText(), rules);
   check("Manual AI workflow copies the complete displayed Markdown file instructions");
@@ -217,8 +218,7 @@ try {
   await waitFor(async () => await editor.inputValue() === initialSample);
   check("AI integration has separate manual and automatic paths with a one-step setup prompt; returning opens the home sample");
 
-  const example = rules.match(/【文件结构示例[^】]*】\n(.*?)\n\n【/s)?.[1];
-  assert(example);
+  const example = (await readFile(join(root, "apps/desktop/tests/fixtures/markdown-import.md"), "utf8")).trimEnd();
   await importer.setInputFiles({ name: "示例.md", mimeType: "text/markdown", buffer: Buffer.from(example) });
   await waitFor(async () => await editor.inputValue() === example);
   assert.equal(await page.locator(".wechat-article h2").count(), 2);
