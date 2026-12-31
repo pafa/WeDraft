@@ -1,10 +1,10 @@
 # WeDraft 使用指南
 
-本页对应 Mac 源码版本 `1.1.5`。请在 [GitHub Releases](https://github.com/pafa/WeDraft/releases/latest) 核对并下载已发布版本。网页版和本地 AI 工具分别见[网页使用指南](web-guide.md)和[AI 接入指南](ai-integration.md)，线上版本以 [release.json](https://wedraft.xiaoha.org/release.json) 为准。下文的启动样稿、历史和导出操作适用于 Mac 版。
+本页对应 Mac 源码版本 `1.1.6`。请在 [GitHub Releases](https://github.com/pafa/WeDraft/releases/latest) 核对并下载已发布版本。网页版和本地 AI 工具分别见[网页使用指南](web-guide.md)和[AI 接入指南](ai-integration.md)，线上版本以 [release.json](https://wedraft.xiaoha.org/release.json) 为准。下文的启动样稿、历史和导出操作适用于 Mac 版。
 
 WeDraft 在本机把文章整理成适合微信公众号的正文排版。标题填写、图片检查、预览与发布仍在公众号后台完成。
 
-`1.1.5` 支持拖入 Markdown 文件，并在排版指令中明确要求「参考链接」前加分隔线。`1.1.3` 已修复段首粗体后正文消失、双向滚动边界、历史稿模板恢复和导出等问题。详见[版本记录](../CHANGELOG.md)。
+`1.1.6` 精简了 Markdown 排版指令。`1.1.5` 支持拖入 Markdown 文件，并在排版指令中明确要求「参考链接」前加分隔线。`1.1.3` 已修复段首粗体后正文消失、双向滚动边界、历史稿模板恢复和导出等问题。详见[版本记录](../CHANGELOG.md)。
 
 [返回产品首页](../README.md) · [默认模板规范](next-edition-guidelines.md)
 
