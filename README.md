@@ -23,7 +23,7 @@
 
 WeDraft 是面向微信公众号文章的 Markdown 排版工具。标题、段落、引用、列表、代码、表格、图片和来源说明，由统一模板处理；完成后复制富文本正文，粘贴到公众号后台。
 
-网页版、CLI、MCP 和 Skill 共用排版核心，让手工编辑与 AI 工作流使用同一套效果。当前源码版本为 **0.2.1**，线上测试版以 [release.json](https://wedraft.xiaoha.org/release.json) 为准。
+网页版、CLI、MCP 和 Skill 共用排版核心，让手工编辑与 AI 工作流使用同一套效果。当前源码版本为 **0.2.2**，线上测试版以 [release.json](https://wedraft.xiaoha.org/release.json) 为准。
 
 ## 核心功能
 
@@ -90,13 +90,13 @@ AI 会生成 `preview.html` 和文章包。打开预览，复制正文即可；�
 
 ## macOS 应用
 
-源码当前版本：`1.1.4` · 更新日期：`2026.12.30` · [下载已发布的 Mac 版本](https://github.com/pafa/WeDraft/releases/latest)
+源码当前版本：`1.1.5` · 更新日期：`2026.12.31` · [下载已发布的 Mac 版本](https://github.com/pafa/WeDraft/releases/latest)
 
-1.1.4 更新了「复制Markdown规则」。AI 按指令生成单个 `.md` 文件，统一章节编号，文末只显示「参考链接」四个字。请在下载页核对版本，已安装的 App 不会随源码更新。
+**1.1.5 支持拖放打开 Markdown 文件。** 把一个 `.md` 或 `.markdown` 文件拖到 WeDraft 窗口或 Dock 图标，就能编辑并预览。已有未保存的修改时会先询问，编辑不会自动写回原文件。
 
 WeDraft 同时保留 Apple Silicon Mac 应用，支持本地图片优化、复制后的文章历史，以及单篇 Markdown / 多篇 ZIP 导出。Mac 历史与网页文章包各自独立。
 
-**Mac 开发版新增**拖放打开 Markdown 文件。把一个 `.md` 或 `.markdown` 文件拖到 WeDraft 窗口或 Dock 图标，就能编辑并预览。已有未保存的修改时会先询问，编辑不会自动写回原文件。已发布的 1.1.4 仍需粘贴原文。
+「复制Markdown规则」要求 AI 将最新全文排成一个 `.md` 文件，在每个一级章节和文末的「参考链接」前各放一条分隔线。请在下载页核对版本，已安装的 App 不会随源码更新。
 
 ![WeDraft Mac 前端：Markdown 编辑与小哈公社New 模板预览](docs/images/editor-overview.png)
 
