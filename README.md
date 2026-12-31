@@ -96,6 +96,8 @@ AI 会生成 `preview.html` 和文章包。打开预览，复制正文即可；�
 
 WeDraft 同时保留 Apple Silicon Mac 应用，支持本地图片优化、复制后的文章历史，以及单篇 Markdown / 多篇 ZIP 导出。Mac 历史与网页文章包各自独立。
 
+**Mac 开发版新增**拖放打开 Markdown 文件。把一个 `.md` 或 `.markdown` 文件拖到 WeDraft 窗口或 Dock 图标，就能编辑并预览。已有未保存的修改时会先询问，编辑不会自动写回原文件。已发布的 1.1.4 仍需粘贴原文。
+
 ![WeDraft Mac 前端：Markdown 编辑与小哈公社New 模板预览](docs/images/editor-overview.png)
 
 *Mac 前端的浏览器预览截图，使用内置样稿。*

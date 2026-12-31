@@ -1,5 +1,9 @@
 # WeDraft 版本记录
 
+## Mac 开发版（未发布）
+
+- 将一个 `.md` 或 `.markdown` 文件拖到窗口、Dock 图标，或从访达选择 WeDraft 打开，即可编辑并预览。切换前保护未保存的修改，原文件和已有历史记录保持不变。
+
 ## [1.1.4] / Web 与 AI 0.2.1 — 2026-12-30
 
 Mac 和 Web 各自发布。可下载的安装包见 [GitHub Releases](https://github.com/pafa/WeDraft/releases)，线上版本见 [release.json](https://wedraft.xiaoha.org/release.json)。
