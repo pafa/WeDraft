@@ -2,6 +2,7 @@ mod error;
 mod export;
 mod image_processing;
 mod models;
+mod open_markdown;
 mod storage;
 
 use std::path::PathBuf;
@@ -99,6 +100,7 @@ fn copy_plain_text(text: String) -> AppResult<()> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .manage(open_markdown::PendingFile::default())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             let app_data_dir = app.path().app_data_dir()?;
@@ -110,6 +112,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            open_markdown::take_markdown_file,
             initialize_storage,
             save_article,
             list_articles,
@@ -124,6 +127,7 @@ pub fn run() {
             copy_rich_text,
             copy_plain_text,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running WeDraft");
+        .build(tauri::generate_context!())
+        .expect("error while building WeDraft")
+        .run(open_markdown::handle_event);
 }

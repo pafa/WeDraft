@@ -18,6 +18,7 @@ import {
 
 import { ArticleEditor } from "./components/ArticleEditor.js";
 import { HistoryPage } from "./components/HistoryPage.js";
+import { MarkdownOpener } from "./components/MarkdownOpener.js";
 import { WechatPreview } from "./components/WechatPreview.js";
 import { SAMPLE_MARKDOWN } from "./sample-article.js";
 import {
@@ -191,15 +192,21 @@ export function App() {
     refreshArticles,
   ]);
 
+  const showArticle = useCallback(() => {
+    setDemoActive(false);
+    setContentSync(null);
+    setActiveBlock(null);
+    setCopied(false);
+    setPreflightOpen(false);
+    setPage("editor");
+  }, []);
+
   const openArticle = useCallback(
     (article: LocalArticle) => {
       store.loadArticle(article);
-      setDemoActive(false);
-      setContentSync(null);
-      setActiveBlock(null);
-      setPage("editor");
+      showArticle();
     },
-    [store],
+    [store, showArticle],
   );
 
   const removeArticle = useCallback(
@@ -347,7 +354,7 @@ export function App() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (!event.metaKey) return;
+      if (!event.metaKey || document.querySelector(".markdown-replace")) return;
       if (event.key.toLowerCase() === "n") {
         event.preventDefault();
         store.newArticle();
@@ -375,6 +382,7 @@ export function App() {
 
   return (
     <div className="app">
+      <MarkdownOpener articles={articles} onOpen={showArticle} />
       <header className="app-header" data-tauri-drag-region>
         <button
           className="brand"
@@ -422,7 +430,7 @@ export function App() {
         />
       ) : (
         <>
-          <main className="workspace">
+          <main className="workspace" key={store.articleId}>
             <ArticleEditor
               demoActive={showingDemo}
               demoMarkdown={SAMPLE_MARKDOWN}
@@ -482,7 +490,7 @@ export function App() {
                 </strong>
                 <small>
                   {showingDemo
-                    ? "点击左侧编辑区，光标出现后即可输入"
+                    ? "拖入 .md 文件，或点击左侧编辑区开始输入"
                     : hasBlockingIssues(issues)
                     ? `复制前有 ${preflightIssues.length} 项必须修正的问题`
                     : preflightIssues.length

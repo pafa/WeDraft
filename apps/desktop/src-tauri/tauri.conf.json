@@ -35,6 +35,15 @@
   "bundle": {
     "active": true,
     "targets": ["app", "dmg"],
+    "fileAssociations": [
+      {
+        "ext": ["md", "markdown"],
+        "name": "Markdown",
+        "contentTypes": ["net.daringfireball.markdown"],
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ],
     "category": "Productivity",
     "shortDescription": "微信公众号文章本地快速排版工具",
     "longDescription": "WeDraft 在本机将 Markdown、纯文本或富文本一键排版并复制，供粘贴到微信公众号后台。",
