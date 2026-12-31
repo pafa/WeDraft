@@ -6,6 +6,7 @@ import { MARKDOWN_RULES_PROMPT as prompt } from "../src/markdown-rules.js";
 
 describe("Markdown rules prompt", () => {
   it("要求回读并交付单个文件，不能在对话中续写或伪造下载链接", () => {
+    expect(prompt).toMatch(/^请把最新的全文排成 WeDraft 可用的 Markdown，/);
     expect(prompt).toContain("可下载的 UTF-8 纯文本文件");
     expect(prompt).toContain("扩展名为 .md");
     expect(prompt).toContain("分段追加到同一个文件");
@@ -43,7 +44,7 @@ describe("Markdown rules prompt", () => {
     expect(prompt).toContain("正文只留“销量增加。”");
     expect(prompt).toContain("图片加载地址和代码内的字面网址保持原样");
     expect(prompt).toContain("完全相同的网址只列一次");
-    expect(prompt).toContain("没有链接也没有参考条目时，省略整节");
+    expect(prompt).toContain("没有链接也没有参考条目时，省略整节及其分隔线");
     expect(prompt).not.toMatch(/## (?:references?|参考来源|参考资料)|1 至 10 条/i);
   });
 
@@ -64,12 +65,14 @@ describe("Markdown rules prompt", () => {
     expect(example).toMatch(/\n\n### \D.+\n\n/);
     expect(example).toMatch(/\n\n---\n\n## 2\. .+\n\n/);
     expect(example.split("## 参考链接")[0]).not.toMatch(/https?:\/\//);
-    expect(example).toMatch(/\n\n## 参考链接\n\n1\. .+\n2\. .+$/);
+    expect(example).toMatch(/\n\n---\n\n## 参考链接\n\n1\. .+\n2\. .+$/);
+    expect(example.match(/^---$/gm)).toHaveLength(3);
   });
 
   it.each(listTemplates())("示例在 $name 中通过复制预检，参考链接只有中文标题", ({ id }) => {
     const result = renderArticle({ markdown: example, templateId: id });
     expect(copyPreflightIssues(result.issues)).toEqual([]);
+    expect(result.document.blocks.at(-2)?.type).toBe("divider");
     expect(result.document.blocks.at(-1)).toMatchObject({
       type: "references",
       title: "参考链接",
