@@ -6,6 +6,7 @@ import { MARKDOWN_RULES_PROMPT as prompt } from "../src/markdown-rules.js";
 
 describe("Markdown rules prompt", () => {
   it("要求回读并交付单个文件，不能在对话中续写或伪造下载链接", () => {
+    expect(prompt).toMatch(/^请把最新的全文排成 WeDraft 可用的 Markdown，/);
     expect(prompt).toContain("可下载的 UTF-8 纯文本文件");
     expect(prompt).toContain("扩展名为 .md");
     expect(prompt).toContain("分段追加到同一个文件");

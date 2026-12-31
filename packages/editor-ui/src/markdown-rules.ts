@@ -1,4 +1,4 @@
-export const MARKDOWN_RULES_PROMPT = `请把我提供的最新版原稿排成 WeDraft 可用的 Markdown，生成一个可下载的 UTF-8 纯文本文件，用原文标题作为文件名，扩展名为 .md。只排版，不改稿。
+export const MARKDOWN_RULES_PROMPT = `请把最新的全文排成 WeDraft 可用的 Markdown，生成一个可下载的 UTF-8 纯文本文件，用原文标题作为文件名，扩展名为 .md。只排版，不改稿。
 
 【先写文件，再交付】
 - 用文件工具直接写入 .md。长文可在内部按原文顺序分段追加到同一个文件，最后回读全文并核对。不要先在对话框输出正文，不要分多条消息续写。
